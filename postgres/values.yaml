@@ -1,0 +1,32 @@
+# Helm values for bitnami/postgresql
+# Install with:
+#   helm repo add bitnami https://charts.bitnami.com/bitnami
+#   helm install postgresql bitnami/postgresql \
+#     --namespace rails-app --create-namespace \
+#     -f postgres/values.yaml
+
+auth:
+  database: rails-app
+  username: rails-app
+  password: CHANGE_ME_POSTGRES_PASSWORD
+  existingSecret: rails-app-secrets
+  secretKeys:
+    adminPasswordKey: POSTGRES_PASSWORD
+
+primary:
+  persistence:
+    size: 8Gi
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
+    limits:
+      cpu: 2
+      memory: 2Gi
+
+service:
+  ports:
+    postgresql: 5432
+
+metrics:
+  enabled: true
