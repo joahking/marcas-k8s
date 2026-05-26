@@ -24,7 +24,7 @@ spec:
                 name: rails-app-secrets
           env:
             - name: DATABASE_URL
-              value: "postgresql://rails-app:$(POSTGRES_PASSWORD)@postgresql.rails-app.svc.cluster.local:5432/rails-app"
+              value: "postgresql://rails-app:$(POSTGRES_PASSWORD)@postgresql.postgresql.svc.cluster.local:5432/rails-app"
           livenessProbe:
             httpGet:
               path: /healthz

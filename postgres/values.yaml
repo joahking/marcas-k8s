@@ -2,14 +2,20 @@
 # Install with:
 #   helm repo add bitnami https://charts.bitnami.com/bitnami
 #   helm install postgresql bitnami/postgresql \
-#     --namespace rails-app --create-namespace \
+#     --namespace postgresql --create-namespace \
 #     -f postgres/values.yaml
+#
+# Prerequisite: create the secret referenced by existingSecret in the
+# postgresql namespace before installing:
+#   kubectl create namespace postgresql
+#   kubectl create secret generic postgresql-secrets \
+#     --namespace postgresql \
+#     --from-literal=POSTGRES_PASSWORD='your-strong-password'
 
 auth:
   database: rails-app
   username: rails-app
-  password: CHANGE_ME_POSTGRES_PASSWORD
-  existingSecret: rails-app-secrets
+  existingSecret: postgresql-secrets
   secretKeys:
     adminPasswordKey: POSTGRES_PASSWORD
 
