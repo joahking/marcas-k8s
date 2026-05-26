@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ------------------------------------------------------------------
-# test-pg.sh
+# test-postgres.sh
 #
 # Validates that PostgreSQL (bitnami/postgresql) is running and
 # reachable inside the cluster.
