@@ -1,0 +1,43 @@
+# ------------------------------------------------------------------
+# httproute.yaml
+#
+# Gateway API HTTPRoute — application-owned route resource.
+# Coexists with the Ingress during migration (Phase 2).
+#
+# Attaches to the external-http Gateway in the gateway-system
+# namespace (managed by the platform team).
+#
+# The Gateway only accepts routes from namespaces matched by its
+# allowedRoutes selector (kubernetes.io/metadata.name: rails-app).
+#
+# Prerequisites:
+#   - GatewayClass 'nginx' and Gateway 'external-http' must exist
+#     (see gateway/ directory and install-gateway-api.sh)
+# ------------------------------------------------------------------
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: rails-app
+spec:
+  parentRefs:
+    - name: external-http
+      namespace: gateway-system
+  hostnames:
+    - rails-app.dev.example.com
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: rails-app
+          port: 80
+      # ── Gateway API native features (uncomment as needed) ──
+      # timeouts:
+      #   request: 60s
+      # filters:
+      #   - type: RequestHeaderModifier
+      #     requestHeaderModifier:
+      #       set:
+      #         - name: X-Forwarded-Proto
+      #           value: https

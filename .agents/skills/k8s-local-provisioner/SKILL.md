@@ -33,7 +33,7 @@ These are the **infrastructure-owned** resources (Phase 1). The **app-owned** `H
 
 Migration phases:
 1. **Phase 1** — Run `install-gateway-api.sh` to deploy NGINX Gateway Fabric, GatewayClass, and Gateway. Coexists with ingress-nginx.
-2. **Phase 2** — Add `HTTPRoute` alongside existing Ingress, validate both work.
+2. **Phase 2** — Run `install-gateway-routes.sh` to deploy the app overlay (adds `HTTPRoute` alongside existing Ingress). Run `test-gateway-routes.sh` to verify both routes.
 3. **Phase 3** — Cut over: update DNS, remove Ingress, optionally uninstall ingress-nginx.
 
 ## Provided scripts
@@ -46,3 +46,5 @@ Migration phases:
 | `scripts/test-postgresql.sh` | Validates PostgreSQL health: checks namespace, secret, pod status, and runs `SELECT 1` via psql. No resources created or modified. |
 | `scripts/install-gateway-api.sh` | Installs NGINX Gateway Fabric controller + Gateway API CRDs + applies `gateway/` manifests (GatewayClass, Gateway, ReferenceGrant). Idempotent — safe to re-run. |
 | `scripts/test-gateway-api.sh` | Deploys a test nginx pod + service + HTTPRoute and curls through the NGINX Gateway Fabric to verify end-to-end Gateway API routing. Self-cleaning — removes test resources on exit. |
+| `scripts/install-gateway-routes.sh` | Phase 2: deploys the Rails app overlay via kustomize (creates Ingress + HTTPRoute side by side). Requires `overlays/dev/secrets.env`. Waits for HTTPRoute to be Accepted by the Gateway. |
+| `scripts/test-gateway-routes.sh` | Phase 2 end-to-end test: deploys a temporary nginx backend (if no Rails app is running), then verifies routing through both the Gateway API (HTTPRoute) and the Ingress (ingress-nginx). Self-cleaning. |

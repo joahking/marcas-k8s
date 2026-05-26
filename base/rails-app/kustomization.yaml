@@ -5,6 +5,7 @@ resources:
   - hpa.yaml
   - service.yaml
   - ingress.yaml
+  - httproute.yaml
   - configmap.yaml
 commonLabels:
   app: rails-app
