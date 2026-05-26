@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ------------------------------------------------------------------
-# test-ingress.sh
+# test-ingress-nginx.sh
 #
 # Deploys a minimal nginx pod + service + ingress, then curls it
 # through the ingress-nginx controller to verify end-to-end routing.
