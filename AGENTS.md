@@ -34,14 +34,19 @@ kubectl delete namespace postgresql
 
 ## Before deploying
 
-Replace every `CHANGE_ME` / `CHANGE_ME_ORG` / placeholder:
+Customize the overlay files for your environment:
 
 | File | What to change |
 |---|---|
-| `base/rails-app/deployment.yaml:17` | `image:` — your registry/image |
-| `base/rails-app/ingress.yaml:11` | `host:` — your domain |
-| `base/rails-app/secrets.yaml:8` | `SECRET_KEY_BASE` — `echo -n "..." \| base64` |
-| `base/rails-app/secrets.yaml:10` | `POSTGRES_PASSWORD` — match the secret created in `postgresql` namespace |
+| `overlays/dev/kustomization.yaml` → `images` | Set `newName` to your registry/image (e.g. `ghcr.io/your-org/rails-app`) |
+| `overlays/dev/ingress-patch.yaml:9` | `host:` — your domain |
+| `overlays/dev/secrets.env` | `SECRET_KEY_BASE` — long random string; `POSTGRES_PASSWORD` — must match the secret created in `postgresql` namespace |
+
+Create `overlays/dev/secrets.env` from the template:
+```bash
+cp overlays/dev/secrets.env.example overlays/dev/secrets.env
+# Edit overlays/dev/secrets.env with real values
+```
 
 The Service maps `port 80 → targetPort 3000`. The Ingress expects `ingress-nginx` (ingressClassName: nginx).
 
@@ -53,7 +58,8 @@ overlays/dev/          # Dev overlay (namespace: rails-app, 2 replicas)
 postgres/values.yaml   # Helm values for bitnami/postgresql
 ```
 
-- `base/rails-app/` — Deployment, HPA (1-10 pods, CPU 70% / mem 80%), ClusterIP Service, Ingress, ConfigMap, Secret
+- `base/rails-app/` — Deployment, HPA (1-10 pods, CPU 70% / mem 80%), ClusterIP Service, Ingress, ConfigMap
+- `overlays/dev/` — sets `namespace: rails-app`, patches replicas to 2, generates Secret from `secrets.env`, sets image and ingress host
 - `overlays/dev/` — sets `namespace: rails-app`, patches replicas to 2
 - `postgres/` — 8Gi PVC, 500m/1Gi requests, metrics enabled, reuses `postgresql-secrets` for password (in `postgresql` namespace)
 

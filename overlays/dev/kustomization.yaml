@@ -3,5 +3,16 @@ kind: Kustomization
 namespace: rails-app
 resources:
   - ../../base/rails-app
+
+secretGenerator:
+  - name: rails-app-secrets
+    envs:
+      - secrets.env
+
+images:
+  - name: ghcr.io/CHANGE_ME_ORG/rails-app
+    newTag: latest
+
 patches:
   - path: deployment-patch.yaml
+  - path: ingress-patch.yaml
