@@ -1,0 +1,82 @@
+# ------------------------------------------------------------------
+# gateway.yaml
+#
+# The Gateway resource represents the load-balancer / ingress point.
+# It lives in a dedicated infrastructure namespace (gateway-system)
+# and is typically managed by the platform team.
+#
+# The allowedRoutes selector controls which namespaces can attach
+# HTTPRoute/TCPRoute/etc. resources to this Gateway.
+#
+# Uses gatewayClassName 'nginx' — this is the default GatewayClass
+# auto-created by the NGINX Gateway Fabric Helm chart.
+#
+# Apply:
+#   kubectl apply -f gateway/gateway.yaml
+#
+# Prerequisites:
+#   - The namespace 'gateway-system' must exist
+#   - The GatewayClass 'nginx' must exist (auto-created by Helm chart)
+# ------------------------------------------------------------------
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: external-http
+  namespace: gateway-system
+  annotations:
+    description: "External HTTP/HTTPS gateway for application ingress"
+spec:
+  gatewayClassName: nginx
+  listeners:
+    # ── HTTP listener (port 80) ──────────────────────────────────
+    - name: http
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: rails-app
+      # Optional: restrict to specific hostnames
+      # hostname: "*.dev.example.com"
+
+    # ── HTTPS listener (port 443) ────────────────────────────────
+    - name: https
+      protocol: HTTPS
+      port: 443
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: rails-app-tls
+            kind: Secret
+            # namespace: rails-app   # uncomment if secret lives in app namespace
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: rails-app
+      # hostname: "*.dev.example.com"
+---
+# ──────────────────────────────────────────────────────────────────
+# Alternative: a Gateway that allows routes from ANY namespace with
+# a matching label (useful for multi-team clusters):
+# ──────────────────────────────────────────────────────────────────
+# apiVersion: gateway.networking.k8s.io/v1
+# kind: Gateway
+# metadata:
+#   name: external-http
+#   namespace: gateway-system
+# spec:
+#   gatewayClassName: nginx
+#   listeners:
+#     - name: http
+#       protocol: HTTP
+#       port: 80
+#       allowedRoutes:
+#         namespaces:
+#           from: Selector
+#           selector:
+#             matchLabels:
+#               gateway: external-http   # namespaces with this label can attach

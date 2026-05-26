@@ -1,0 +1,50 @@
+# ------------------------------------------------------------------
+# gatewayclass.yaml
+#
+# Cluster-scoped resource that defines a type of gateway.
+#
+# IMPORTANT: When using the NGINX Gateway Fabric Helm chart, a default
+# GatewayClass named 'nginx' is auto-created for you with the controller
+# name 'gateway.nginx.org/nginx-gateway-controller'. You do NOT need to
+# apply this file if you use the chart.
+#
+# This file serves two purposes:
+#   1. Reference documentation for the auto-created GatewayClass
+#   2. Alternative definitions if you switch to a different controller
+#      (Istio, Contour, Traefik, etc.) — uncomment as needed.
+#
+# Apply only if NOT using the Helm chart:
+#   kubectl apply -f gateway/gatewayclass.yaml
+# ------------------------------------------------------------------
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: nginx
+  annotations:
+    description: "NGINX Gateway Fabric — auto-created by Helm chart"
+spec:
+  controllerName: gateway.nginx.org/nginx-gateway-controller
+---
+# ------------------------------------------------------------------
+# Alternative GatewayClass examples (uncomment as needed):
+# ------------------------------------------------------------------
+# apiVersion: gateway.networking.k8s.io/v1
+# kind: GatewayClass
+# metadata:
+#   name: istio
+# spec:
+#   controllerName: istio.io/gateway-controller
+# ---
+# apiVersion: gateway.networking.k8s.io/v1
+# kind: GatewayClass
+# metadata:
+#   name: contour
+# spec:
+#   controllerName: projectcontour.io/gateway-controller
+# ---
+# apiVersion: gateway.networking.k8s.io/v1
+# kind: GatewayClass
+# metadata:
+#   name: traefik
+# spec:
+#   controllerName: traefik.io/gateway-controller

@@ -1,0 +1,45 @@
+# ------------------------------------------------------------------
+# referencegrant.yaml
+#
+# Gateway API requires explicit permission for cross-namespace
+# references. This ReferenceGrant allows the Gateway in
+# 'gateway-system' to reference a TLS Secret in the 'rails-app'
+# namespace.
+#
+# If your TLS certificate Secret lives in the same namespace as the
+# Gateway (gateway-system), this resource is not needed.
+#
+# Apply:
+#   kubectl apply -f gateway/referencegrant.yaml
+# ------------------------------------------------------------------
+apiVersion: gateway.networking.k8s.io/v1
+kind: ReferenceGrant
+metadata:
+  name: allow-gateway-to-use-tls
+  namespace: rails-app
+spec:
+  from:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      namespace: gateway-system
+  to:
+    - group: ""
+      kind: Secret
+---
+# ──────────────────────────────────────────────────────────────────
+# Example: allow the Rails app HTTPRoute to reference a Service
+# in a different namespace (e.g., if the backend moves).
+# ──────────────────────────────────────────────────────────────────
+# apiVersion: gateway.networking.k8s.io/v1
+# kind: ReferenceGrant
+# metadata:
+#   name: allow-httproute-to-backend
+#   namespace: backend-services
+# spec:
+#   from:
+#     - group: gateway.networking.k8s.io
+#       kind: HTTPRoute
+#       namespace: rails-app
+#   to:
+#     - group: ""
+#       kind: Service
