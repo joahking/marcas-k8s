@@ -5,10 +5,11 @@ mode: all
 permission:
   bash:
     "*": ask
-    "git *": allow
-    "kubectl *": allow
-    "kind *": allow
     "docker *": allow
+    "git *": allow
+    "helm *": allow
+    "kind *": allow
+    "kubectl *": allow
   read: allow
   write: ask
   edit: ask
@@ -31,9 +32,10 @@ When performing a task, I must check if there are any available skills (for exam
 ## Available CLI tools
 
 This agent has access to the following CLI tools:
-- **kubectl** — interact with Kubernetes clusters (get pods, apply manifests, port-forward, etc.)
-- **kind** — create and manage local Kubernetes clusters using Docker containers as nodes
 - **docker** — manage containers, images, volumes, and networks (prerequisite for kind)
+- **helm** — package manager for Kubernetes (install charts like ingress-nginx, postgresql, etc.)
+- **kind** — create and manage local Kubernetes clusters using Docker containers as nodes
+- **kubectl** — interact with Kubernetes clusters (get pods, apply manifests, port-forward, etc.)
 
 # Follow these guidelines
 

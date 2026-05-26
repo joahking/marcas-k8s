@@ -12,8 +12,15 @@ This skill allows an agent to provision a local kubernetes cluster.
 In order to be able to provision a local kubernetes cluster, we need a few tools:
 
 * curl
+* helm
 * kind
 * kubectl
 * docker cli
 
-If any of these tools are not installed, use the provided scripts from the skill to install these
+If any of these tools are not installed, use the provided scripts from the skill to install these.
+
+## Provided scripts
+
+| Script | Purpose |
+|---|---|
+| `scripts/install-ingress-nginx.sh` | Installs the ingress-nginx controller via Helm into the `ingress-nginx` namespace. Idempotent — safe to re-run. |
