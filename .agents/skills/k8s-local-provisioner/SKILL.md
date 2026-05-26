@@ -24,3 +24,4 @@ If any of these tools are not installed, use the provided scripts from the skill
 | Script | Purpose |
 |---|---|
 | `scripts/install-ingress-nginx.sh` | Installs the ingress-nginx controller via Helm into the `ingress-nginx` namespace. Idempotent — safe to re-run. |
+| `scripts/test-ingress.sh` | Deploys a test nginx pod + service + ingress and curls through the controller to verify end-to-end routing. Self-cleaning — removes test resources on exit. |
