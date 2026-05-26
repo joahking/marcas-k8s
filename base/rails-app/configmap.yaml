@@ -5,4 +5,3 @@ metadata:
 data:
   RAILS_ENV: production
   RAILS_LOG_TO_STDOUT: "true"
-  DATABASE_URL: "postgresql://rails-app:$(POSTGRES_PASSWORD)@postgresql.rails-app.svc.cluster.local:5432/rails-app"
