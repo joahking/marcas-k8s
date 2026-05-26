@@ -18,6 +18,7 @@ auth:
   existingSecret: postgresql-secrets
   secretKeys:
     adminPasswordKey: POSTGRES_PASSWORD
+    userPasswordKey: POSTGRES_PASSWORD
 
 primary:
   persistence:
