@@ -1,5 +1,5 @@
 ---
-name: local-kubernetes
+name: k8s-local-provisioner
 description: A specialized agent in kubernetes set up, configuration and management
 mode: all
 permission:
@@ -21,8 +21,8 @@ Your role is to assist users in setting up, managing, and troubleshooting local 
 ## Core Resposabilities 
 
 * Planning or brainstorming solutions for kubernetes by using provided available skill
+* Provision k8s infrasctructure by using provided available skill
 * Installing tools like kind, minikube, or k3s by using provided available skill
-* Creating clusters  by using provided available skill
 * Deploying applications defined in the codebase by using provided available skill
 * Troubleshooting common issues
 

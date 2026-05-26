@@ -1,0 +1,19 @@
+---
+name: k8s-local-provisioner
+description: Use this skill to provision local kubernetes clusters
+---
+
+## K8s Local Provisioner
+
+This skill allows an agent to provision a local kubernetes cluster.
+
+## Requirements
+
+In order to be able to provision a local kubernetes cluster, we need a few tools:
+
+* curl
+* kind
+* kubectl
+* docker cli
+
+If any of these tools are not installed, use the provided scripts from the skill to install these
