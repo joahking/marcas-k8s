@@ -53,10 +53,19 @@ if ! kubectl get gateway external-http -n "${GATEWAY_NS}" &>/dev/null 2>&1; then
 fi
 
 if [ ! -f "${REPO_ROOT}/${OVERLAY}/secrets.env" ]; then
-  echo "❌  ${OVERLAY}/secrets.env not found."
-  echo "    Copy it from secrets.env.example and fill in values:"
-  echo "    cp ${OVERLAY}/secrets.env.example ${OVERLAY}/secrets.env"
-  exit 1
+  if [ -f "${REPO_ROOT}/${OVERLAY}/secrets.env.example" ]; then
+    echo "📄  ${OVERLAY}/secrets.env not found — creating from template..."
+    cp "${REPO_ROOT}/${OVERLAY}/secrets.env.example" "${REPO_ROOT}/${OVERLAY}/secrets.env"
+    echo "⚠️   WARNING: secrets.env was created with placeholder values."
+    echo "    For production, edit ${OVERLAY}/secrets.env with real secrets."
+    echo "    This file is gitignored and will not be committed."
+  else
+    echo "❌  ${OVERLAY}/secrets.env.example not found either."
+    echo "    Create ${OVERLAY}/secrets.env manually with:"
+    echo "      SECRET_KEY_BASE=<your-random-key>"
+    echo "      POSTGRES_PASSWORD=<your-postgres-password>"
+    exit 1
+  fi
 fi
 
 echo "✅  All prerequisites met."
