@@ -116,11 +116,29 @@ PF_PID=$!
 sleep 3
 
 # ----------------------------------------------------------
-# Curl the ingress
+# Curl the ingress (with retries for eventual consistency)
 # ----------------------------------------------------------
 echo ""
 echo "─── Test result ───"
-HTTP_STATUS=$(curl -s -o /tmp/test-ingress-response.txt -w "%{http_code}" -H "Host: ${HOST_HEADER}" "http://127.0.0.1:${LOCAL_PORT}")
+
+MAX_RETRIES=10
+DELAY=3
+HTTP_STATUS=""
+
+for i in $(seq 1 "${MAX_RETRIES}"); do
+  HTTP_STATUS=$(curl -s -o /tmp/test-ingress-response.txt -w "%{http_code}" \
+    -H "Host: ${HOST_HEADER}" "http://127.0.0.1:${LOCAL_PORT}" 2>/dev/null || echo "000")
+
+  if [ "$HTTP_STATUS" != "000" ] && [ "$HTTP_STATUS" != "404" ]; then
+    break
+  fi
+
+  if [ "$i" -lt "${MAX_RETRIES}" ]; then
+    echo "  Attempt ${i}/${MAX_RETRIES} — got ${HTTP_STATUS}, retrying in ${DELAY}s..."
+    sleep "${DELAY}"
+  fi
+done
+
 echo "  HTTP Status: ${HTTP_STATUS}"
 
 if [ "$HTTP_STATUS" = "000" ]; then
