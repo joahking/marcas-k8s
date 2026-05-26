@@ -26,4 +26,4 @@ If any of these tools are not installed, use the provided scripts from the skill
 | `scripts/install-ingress-nginx.sh` | Installs the ingress-nginx controller via Helm into the `ingress-nginx` namespace. Idempotent — safe to re-run. |
 | `scripts/test-ingress.sh` | Deploys a test nginx pod + service + ingress and curls through the controller to verify end-to-end routing. Self-cleaning — removes test resources on exit. |
 | `scripts/install-postgresql.sh` | Installs bitnami/postgresql via Helm into the `postgresql` namespace. Creates namespace + secret, accepts password via arg/env var or auto-generates one. Idempotent — safe to re-run. |
-| `scripts/test-postgres.sh` | Validates PostgreSQL health: checks namespace, secret, pod status, and runs `SELECT 1` via psql. No resources created or modified. |
+| `scripts/test-postgresql.sh` | Validates PostgreSQL health: checks namespace, secret, pod status, and runs `SELECT 1` via psql. No resources created or modified. |
