@@ -1,7 +1,0 @@
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: rails-app
-spec:
-  rules:
-    - host: rails-app.dev.example.com

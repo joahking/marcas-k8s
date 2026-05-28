@@ -2,7 +2,6 @@
 # httproute.yaml
 #
 # Gateway API HTTPRoute — application-owned route resource.
-# Coexists with the Ingress during migration (Phase 2).
 #
 # Attaches to the external-http Gateway in the gateway-system
 # namespace (managed by the platform team).
